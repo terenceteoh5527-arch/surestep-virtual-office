@@ -1,0 +1,91 @@
+{
+  "_说明": "这是示例数据。把真实任务填进来（或在 agents.js 里填上 CRM / 数据库接口地址），办公室会自动显示。progress 填 0 到 1 之间的数字。",
+  "source": "示例数据",
+  "updatedAt": "2026-12-01",
+  "agents": {
+    "terence": [
+      {
+        "title": "审批本周报价单",
+        "module": "quotation",
+        "progress": 0.6,
+        "detail": "已审 3 / 5 份"
+      },
+      {
+        "title": "查看 11 月业绩报告",
+        "module": "crm",
+        "progress": 0.3,
+        "detail": "营收与询盘对比"
+      },
+      {
+        "title": "与新供应商签约",
+        "module": "jobs",
+        "progress": 0.8,
+        "detail": "合同待最后确认"
+      }
+    ],
+    "marketing": [
+      {
+        "title": "12 月节日推广方案",
+        "module": "metaAds",
+        "progress": 0.45,
+        "detail": "文案完成，等待素材"
+      },
+      {
+        "title": "整理新询盘来源",
+        "module": "crm",
+        "progress": 0.7,
+        "detail": "已整理 14 / 20 条"
+      }
+    ],
+    "brand": [
+      {
+        "title": "客户案例：商场防滑工程",
+        "module": "jobs",
+        "progress": 0.55,
+        "detail": "照片已拍，撰写中"
+      },
+      {
+        "title": "回复 Google 评价",
+        "module": "warranty",
+        "progress": 0.9,
+        "detail": "剩 1 条待回复 · 等待你审批",
+        "status": "AWAITING_APPROVAL"
+      }
+    ],
+    "ads": [
+      {
+        "title": "Meta 广告 A/B 测试",
+        "module": "metaAds",
+        "progress": 0.65,
+        "detail": "CPL 下降 12%"
+      },
+      {
+        "title": "调整本周预算",
+        "module": "metaAds",
+        "progress": 0.2,
+        "detail": "待经理确认 · 等待你审批",
+        "status": "AWAITING_APPROVAL"
+      }
+    ],
+    "sales": [
+      {
+        "title": "跟进 6 个新询盘",
+        "module": "crm",
+        "progress": 0.5,
+        "detail": "已联系 3 / 6"
+      },
+      {
+        "title": "报价单 Q-1024",
+        "module": "quotation",
+        "progress": 0.75,
+        "detail": "等待客户回复"
+      },
+      {
+        "title": "开发票 INV-2311",
+        "module": "invoice",
+        "progress": 0.3,
+        "detail": "工程已完工"
+      }
+    ]
+  }
+}

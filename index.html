@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="SureStep AI Virtual Office 3.0 — 实时互动式 3D 虚拟办公室">
+  <meta name="theme-color" content="#0b1525">
+  <title>SureStep AI Virtual Office 3.0</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="SureStep 主导航">
+      <button class="brand" aria-label="SureStep 首页"><span class="brand-mark">S</span><span>Sure<br>Step</span></button>
+      <nav class="rail-nav">
+        <button class="rail-item active" data-module="office" aria-label="3D Office"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z"/></svg><small>Office</small></button>
+        <button class="rail-item" data-module="crm" aria-label="CRM"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4h6M19 1v6"/></svg><small>CRM</small></button>
+        <button class="rail-item" data-module="customers" aria-label="Customers"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87"/></svg><small>Clients</small></button>
+        <button class="rail-item" data-module="quotation" aria-label="Quotation"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg><small>Quotes</small></button>
+        <button class="rail-item" data-module="invoice" aria-label="Invoice"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2ZM9 7h6M9 11h6M9 15h4"/></svg><small>Invoice</small></button>
+        <button class="rail-item" data-module="jobs" aria-label="Job Management"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg><small>Jobs</small></button>
+        <button class="rail-item" data-module="warranty" aria-label="Warranty"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><small>Warranty</small></button>
+      </nav>
+      <button class="rail-item rail-settings" data-module="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.09A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.09A1.7 1.7 0 0 0 4.6 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.09A1.7 1.7 0 0 0 15.5 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.17.37.38.71.6 1 .29.36.67.58 1.1.6H21v4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg><small>Settings</small></button>
+    </aside>
+
+    <main class="office-app">
+      <div id="scene" aria-label="可互动的 SureStep 3D 虚拟办公室"></div>
+
+      <header class="topbar">
+        <div class="title-group">
+          <div class="product-icon"><span></span><span></span><span></span></div>
+          <div><p>SURESTEP OPERATIONS</p><h1>AI Virtual Office <b>3.0</b></h1></div>
+        </div>
+        <div class="system-status"><i></i><span><small>VISUAL SIMULATION</small><b>5 名 AI 员工在线 · 演示模式</b></span></div>
+      </header>
+
+      <div class="scene-toolbar" role="toolbar" aria-label="场景控制">
+        <button id="reset-camera"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><span>Reset Camera</span></button>
+        <button id="tour-toggle" title="镜头自动巡视各区域"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span>巡视</span></button>
+        <button id="pause-animation"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button>
+        <button id="time-toggle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>自动时间</span></button>
+        <button id="sound-toggle" title="办公室背景音"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>声音 关</span></button>
+        <button id="quality-toggle"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16l3-5 3 3 3-7 3 9"/></svg><span>Balanced</span></button>
+      </div>
+
+      <div class="scene-hint"><span class="mouse-icon"></span><p><b>探索办公室</b><small>拖动旋转 · 滚轮缩放 · 点击员工打开 AI 工作台</small></p></div>
+
+      <section class="focus-dock" aria-label="选择关注人物">
+        <div class="dock-label"><small>FOCUS CHARACTER</small><span>选择跟随</span></div>
+        <button class="focus-chip active" data-focus="all"><i class="all-icon">◎</i><span>全景</span></button>
+        <button class="focus-chip" data-focus="terence"><i style="--avatar:#2b64d8">T</i><span>Terence<small>CEO / Founder</small></span></button>
+        <button class="focus-chip" data-focus="marketing"><i style="--avatar:#2c9d8d">E</i><span>Ethan<small>营销经理</small></span></button>
+        <button class="focus-chip" data-focus="brand"><i style="--avatar:#e58c3a">A</i><span>Ava<small>品牌大使</small></span></button>
+        <button class="focus-chip" data-focus="ads"><i style="--avatar:#7a5bc7">R</i><span>Ryan<small>广告投手</small></span></button>
+        <button class="focus-chip" data-focus="sales"><i style="--avatar:#d84f71">S</i><span>Sophia<small>销售顾问</small></span></button>
+      </section>
+
+      <aside class="detail-panel" id="detail-panel" aria-live="polite" aria-hidden="true">
+        <button class="panel-close" id="panel-close" aria-label="关闭详情">×</button>
+        <div id="detail-content"></div>
+      </aside>
+
+      <div class="mobile-banner">双指缩放 · 单指拖动旋转</div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="loading-screen" id="loading-screen">
+        <div class="loader-logo"><span>S</span></div>
+        <p>正在构建 SureStep 3D 办公室</p>
+        <div class="loading-track"><i id="loading-progress"></i></div>
+        <small id="loading-status">初始化 WebGL 渲染器…</small>
+      </div>
+
+      <section class="fallback" id="fallback" hidden>
+        <div><span>3D</span><h2>此设备暂时无法运行 3D 办公室</h2><p>WebGL 不可用或已被浏览器关闭。你的业务系统不会受到影响。</p><button id="fallback-dashboard">返回业务入口</button></div>
+      </section>
+    </main>
+  </div>
+
+  <input type="file" id="terence-photo" accept="image/png,image/jpeg,image/webp" hidden>
+  <script>
+    window.addEventListener('error', event => {
+      const status = document.getElementById('loading-status');
+      if (status) status.textContent = `启动错误：${event.message || '模块无法载入'}`;
+    });
+    window.addEventListener('unhandledrejection', event => {
+      const status = document.getElementById('loading-status');
+      const message = event.reason?.message || String(event.reason || '未知错误');
+      if (status) status.textContent = `启动错误：${message}`;
+    });
+  </script>
+  <script type="module">
+    const status = document.getElementById('loading-status');
+    status.textContent = '载入本地 3D 模块…';
+    try {
+      await import('./app.js');
+    } catch (error) {
+      console.error('SureStep 3D startup failed', error);
+      status.textContent = `启动错误：${error?.message || '3D 模块无法载入'}`;
+    }
+  </script>
+</body>
+</html>
