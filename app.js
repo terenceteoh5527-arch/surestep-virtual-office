@@ -45,7 +45,8 @@ if (!testCanvas.getContext('webgl2') && !testCanvas.getContext('webgl')) {
 
 setLoad(24, '创建等距办公室场景…');
 
-const lowPowerDevice = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || innerWidth < 700;
+// 只有手机等小屏幕才默认省电档；普通电脑默认平衡档（以前 4 核电脑也会被当成低配，画面因此变糊）
+const lowPowerDevice = innerWidth < 700;
 const STARTUP_QUALITY = localStorage.getItem('surestep-quality') || (lowPowerDevice ? 'eco' : 'balanced');
 let lowQuality = STARTUP_QUALITY === 'eco';
 let animationPaused = false;
@@ -53,7 +54,8 @@ let focusedActor = null;
 let selectedActor = null;
 let selectedObject = null;
 
-const renderer = new THREE.WebGLRenderer({ antialias: !lowQuality, alpha: false, powerPreference: 'high-performance' });
+// 抗锯齿一律开启：它只能在创建时设定，关掉后切回高画质也无法恢复，边缘会一直有锯齿
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, lowQuality ? 1 : 1.65));
 renderer.setSize(sceneHost.clientWidth, sceneHost.clientHeight);
 renderer.shadowMap.enabled = !lowQuality;
@@ -1224,12 +1226,13 @@ $('#reset-camera').addEventListener('click',()=>{stopTour(true);focusedActor=nul
 $('#pause-animation').addEventListener('click',event=>{animationPaused=!animationPaused;event.currentTarget.classList.toggle('active',animationPaused);event.currentTarget.querySelector('span').textContent=animationPaused?'Resume':'Pause';event.currentTarget.querySelector('path').setAttribute('d',animationPaused?'M8 5v14l11-7L8 5Z':'M8 5v14M16 5v14');showToast(animationPaused?'人物动画已暂停':'人物动画已继续')});
 // 画质三档：省电（手机/低配）· 平衡 · 高清。选择会被记住；省电和平衡档会按实际帧率自动调整分辨率。
 const QUALITY={
-  eco:{label:'Eco Mode',toast:'省电模式：关闭实时阴影，自动降低分辨率',shadows:false,map:512,maxRatio:1,shadowEvery:0},
+  eco:{label:'Eco Mode',toast:'省电模式：关闭实时阴影和部分灯光，画面保持清晰',shadows:false,map:512,maxRatio:1,shadowEvery:0},
   balanced:{label:'Balanced',toast:'平衡画质：柔和阴影，按帧率自动调整分辨率',shadows:true,map:1536,maxRatio:1.4,shadowEvery:2},
   high:{label:'High',toast:'高清画质：更细致的阴影与更高分辨率',shadows:true,map:2048,maxRatio:2,shadowEvery:1}
 };
 let qualityMode=STARTUP_QUALITY;if(!QUALITY[qualityMode])qualityMode='balanced';
-const adaptive=createAdaptiveQuality(renderer,{min:.6,max:QUALITY[qualityMode].maxRatio});
+// 分辨率下限 = 屏幕原生分辨率（最多 1）。以前可降到 0.6，画面会像被放大的低清图片一样模糊
+const adaptive=createAdaptiveQuality(renderer,{min:Math.min(1,devicePixelRatio),max:QUALITY[qualityMode].maxRatio});
 let shadowFrame=0;
 // 省电档：关掉逐像素很贵的点光源和环境反射，用一盏柔和的环境补光代替（低配显卡快约 2-3 倍）
 const ecoFill=new THREE.AmbientLight(0xf2f4ff,.6);ecoFill.visible=false;scene.add(ecoFill);

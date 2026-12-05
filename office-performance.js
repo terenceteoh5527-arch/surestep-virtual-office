@@ -49,13 +49,13 @@ export function mergeStaticMeshes(root, { exclude = [], protect = [] } = {}) {
 
 // ============ 自适应分辨率 + 阴影节流 ============
 // 每 2 秒看一次平均帧时间：太慢就降低渲染分辨率，很流畅就慢慢升回去。
-export function createAdaptiveQuality(renderer, { min = 0.6, max = 1.5, onChange } = {}) {
+export function createAdaptiveQuality(renderer, { min = 1, max = 1.5, onChange } = {}) {
   let ratio = Math.min(devicePixelRatio, max), acc = 0, frames = 0, enabled = true;
   renderer.setPixelRatio(ratio);
   return {
     get ratio() { return ratio; },
     set enabled(v) { enabled = v; },
-    setMax(v) { max = v; ratio = Math.min(devicePixelRatio, max); renderer.setPixelRatio(ratio); },
+    setMax(v) { max = Math.max(v, min); ratio = Math.min(devicePixelRatio, max); renderer.setPixelRatio(ratio); },
     frame(dt) {
       if (!enabled || document.hidden) return;
       acc += dt; frames++;
